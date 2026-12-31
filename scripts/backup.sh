@@ -20,6 +20,10 @@ umask 077
 . "$(dirname "$0")/common.sh"
 BACKUP_DIR=/backups
 
+# Directory of the backup in progress (".<timestamp>"), deleted if it fails.
+partial=""
+trap 'rm -rf ${partial:+"${partial}"}' EXIT
+
 as_frappe() { runuser -u frappe -- "$@"; }
 
 backup() {
@@ -27,8 +31,9 @@ backup() {
     ts="$(date -u +%Y%m%dT%H%M%SZ)"
     echo "==> Backup ${ts}"
     tmp="${BACKUP_DIR}/.${ts}"
+    partial="${tmp}"
     mkdir -p "${tmp}"
-    chown frappe:frappe "${tmp}"
+    chown frappe: "${tmp}"
     (cd "${BENCH}" && as_frappe bench --site "${ERPNEXT_SITE}" backup --with-files --backup-path "${tmp}")
     chown -R root:root "${tmp}"
     chmod -R go-rwx "${tmp}"
@@ -51,7 +56,7 @@ restore() {
     # bench runs as frappe: give it a readable copy.
     work="$(mktemp -d)"
     cp "${dir}"/* "${work}/"
-    chown -R frappe:frappe "${work}"
+    chown -R frappe: "${work}"
     set -- --db-root-username=root --db-root-password="${DB_ROOT_PASSWORD}" --force
     [ -n "${files}" ] && set -- "$@" --with-public-files="${work}/$(basename "${files}")"
     [ -n "${private}" ] && set -- "$@" --with-private-files="${work}/$(basename "${private}")"
@@ -64,7 +69,7 @@ restore() {
         key="$(jq -r '.encryption_key // empty' "${conf}")"
         if [ -n "${key}" ]; then
             json_set "${SITE_CONFIG}" encryption_key "${key}"
-            chown frappe:frappe "${SITE_CONFIG}"
+            chown frappe: "${SITE_CONFIG}"
         fi
     fi
     echo "==> Migrating (the backup may come from an older version)"
@@ -89,7 +94,9 @@ case "${1:-loop}" in
         ;;
     loop)
         while :; do
-            backup || echo "Backup failed" >&2
+            # As its own process: bash ignores `set -e` inside a function called
+            # with `||`, and a failed backup would be kept as a good one.
+            bash "$0" now || echo "Backup failed" >&2
             sleep $(( BACKUP_INTERVAL_HOURS * 3600 ))
         done
         ;;

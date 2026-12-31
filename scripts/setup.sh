@@ -27,6 +27,11 @@ json_set "${GLOBAL_CONFIG}" redis_cache "redis://redis-cache:6379"
 json_set "${GLOBAL_CONFIG}" redis_queue "redis://redis-queue:6379"
 json_set "${GLOBAL_CONFIG}" redis_socketio "redis://redis-queue:6379"
 json_set "${GLOBAL_CONFIG}" socketio_port 9000 --json
+# Where Socket.IO checks the session of a connection, and the browser that
+# prints with Chrome (print formats that choose it).
+json_set "${GLOBAL_CONFIG}" webserver_host backend
+json_set "${GLOBAL_CONFIG}" webserver_port 8000 --json
+json_set "${GLOBAL_CONFIG}" chromium_path /usr/lib/chromium/chromium-headless-shell
 json_set "${GLOBAL_CONFIG}" default_site "${ERPNEXT_SITE}"
 
 wait-for-it -q -t 120 "${DB_HOST}:${DB_PORT}"

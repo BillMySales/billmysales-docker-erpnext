@@ -8,9 +8,11 @@ SITES="${BENCH}/sites"
 GLOBAL_CONFIG="${SITES}/common_site_config.json"
 SITE_CONFIG="${SITES}/${ERPNEXT_SITE}/site_config.json"
 
-# SQL as the database root user (password through the environment, not argv).
+# SQL as the database root user (password through the environment, not argv; the
+# client can't verify the certificate that way, and warns unless told not to).
 sql() {
     MYSQL_PWD="${DB_ROOT_PASSWORD}" mariadb --host="${DB_HOST}" --port="${DB_PORT}" \
+        --skip-ssl-verify-server-cert \
         --user=root --batch --skip-column-names -e "$1"
 }
 

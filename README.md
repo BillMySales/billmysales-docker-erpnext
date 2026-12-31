@@ -9,21 +9,22 @@ server). Maintained by [BillMySales](https://www.billmysales.com).
 | Component   | Image                             | Default version     |
 |-------------|-----------------------------------|---------------------|
 | Web server  | `caddy:<ver>-alpine`              | 2.11                |
-| ERPNext     | `frappe/erpnext:<ver>` (official) | v16.36.0 (Frappe 16.35) |
+| ERPNext     | `frappe/erpnext:<ver>` (official) | v16.64.2 (Frappe 16.69) |
 | Database    | `mariadb`                         | 11.8 (LTS)          |
-| Redis       | `redis:<ver>-alpine`              | 8.6                 |
-| Mailpit     | `axllent/mailpit` (optional, dev) | v1.31               |
+| Redis       | `redis:<ver>-alpine`              | 8.12                |
+| Mailpit     | `axllent/mailpit` (optional, dev) | v1.35               |
 
 The ERPNext image is Frappe's official production image (the one
 [frappe_docker](https://github.com/frappe/frappe_docker) builds, for amd64 and
-arm64): Python, Node.js, nginx, wkhtmltopdf and the built assets. MariaDB and
-Redis versions are the ones frappe_docker uses. Nothing is built locally.
+arm64): Python, Node.js, nginx, the PDF engines (PlutoPrint, Chromium,
+wkhtmltopdf) and the built assets. MariaDB 11.8 is the version frappe_docker
+uses. Nothing is built locally.
 
 Requirements
 ------------
 
 - Docker Engine 24+ with the Compose v2 plugin (`docker compose`, 2.20+).
-- About 3.5 GB of disk for the images; 2 GB of RAM or more.
+- About 5.5 GB of disk for the images; 2 GB of RAM or more.
 - Development: ports 8109, 8409 and 8025 free on the host.
 - Production: a server with ports 80 and 443 reachable, and a DNS record for
   the site's domain pointing to it.
@@ -99,7 +100,7 @@ talk to Gunicorn directly.
 
 ### What `setup` does
 
-- Writes the bench configuration (database, Redis, Socket.IO).
+- Writes the bench configuration (database, Redis, Socket.IO, Chromium).
 - No site yet: creates it (`bench new-site`, site name `ERPNEXT_SITE`) with
   ERPNext and the `Administrator` password, and the key used to encrypt
   stored passwords. Then, only once, the setup wizard: company
@@ -172,6 +173,10 @@ data `setup` fails and the restore would never run); the database and
 Redis must be running (`docker compose up -d db redis-cache redis-queue`
 if the stack is down).
 
+A backup that fails (database down, disk full) is deleted, the log says
+`Backup failed`, and the service becomes `unhealthy` when the last good one
+is older than the interval plus an hour.
+
 A restore replaces the database and the files, puts back the backup's
 encryption key and runs `bench migrate` (the backup may come from an older
 version). It also works on a new server with a fresh install of this stack,
@@ -184,7 +189,7 @@ Back up first, then change `ERPNEXT_VERSION` in `.env` (not only on the
 `up` command line: `docker compose run bench` would use the default image,
 new code on an old database) and run `docker compose up -d`: `setup`
 empties the Redis cache and runs `bench migrate`, then the app services
-start on the new image. Minor versions take about a minute; v15 → v16 took
+start on the new image. Minor versions take one or two minutes; v15 → v16 took
 under two minutes on a small site (91 patches). The site is down (`502`)
 while `setup` migrates.
 
@@ -251,8 +256,10 @@ Every variable is documented in `.env.prod.example`. Main groups:
 
 ### PDFs and the site URL
 
-ERPNext renders PDFs (print formats, email attachments) with wkhtmltopdf,
-which loads the page's CSS and images through the public `ERPNEXT_URL`. So
+ERPNext renders PDFs (print formats, email attachments) with the engine of
+the print format or, by default, the one in Print Settings (PlutoPrint on a
+new site); Chromium and wkhtmltopdf are also in the image. They load the
+page's CSS and images through the public `ERPNEXT_URL`. So
 the containers that render them (`backend`, the workers, `scheduler`) resolve
 `ERPNEXT_HOST` (the URL's host name) to the Docker host, where Caddy (or
 Traefik) publishes the site. This works without depending on the server
@@ -296,6 +303,11 @@ Security
 
 - No default secrets: compose fails if the required passwords are missing. The
   development template uses public passwords; never use it on a server.
+- Real-time connections are only accepted from the site's own address, and
+  HTML, SVG and XML files uploaded by users are downloaded, never opened in
+  the site.
+- Frappe publishes security fixes often: keep `ERPNEXT_VERSION` current
+  ([advisories](https://github.com/frappe/erpnext/security/advisories)).
 - ERPNext gets the real client IP (e.g. in its activity log) also behind
   Traefik.
 - Only Caddy (and Mailpit in development) publishes ports; the app, database
@@ -309,27 +321,34 @@ What was checked for this stack:
 
 - Clean start (`down -v` + `up -d`) in about 85 s: every service `healthy`,
   `setup` `Exited (0)`; a second run makes no changes.
+- A sale: item, customer, stock entry, sales order ($19.980 + 19% =
+  $23.776), invoice with balanced ledger entries and stock, its PDF and an
+  email with the PDF attached.
 - Login (API), the desk (`/desk`) with all its CSS/JS and their fonts and
-  images (`200`), Socket.IO (polling and websocket `101`).
+  images (`200`), Socket.IO with the user's session (another site's origin:
+  `403`).
 - Company in Chile with CLP (`$`, no decimals), fiscal year 2026, `es-CL`,
   `America/Santiago`, scheduler enabled; users `Administrator` and the admin
   email.
 - Mail through SMTP to Mailpit with the configured sender (email queue).
 - Settings changed in ERPNext survive `setup`; `ERPNEXT_URL` change; upgrade
-  v16.35.0 → v16.36.0 (`bench migrate`) and refusal of an older image.
+  v16.36.0 → v16.64.2 of a site with data (about 1.5 minutes, no errors) and
+  refusal of an older image.
 - Upgrade v15.121.4 → v16.36.0 of a site with data (customer, item, a
   submitted sales invoice with its ledger entries, a private file, an API
   key): same records after the upgrade, API key and private file still
   working, invoice PDF correct. The first attempt failed on a stale Redis
   cache (hence the cache flush); a failed migration resumes with `up -d`.
 - Restore of the v15 backup into the v16 stack (migrated on restore).
-- Invoice PDF with its print styles and CLP amounts (`$ 29.970`), through
-  `ERPNEXT_HOST`; the image's nginx is restarted when compose recreates the
+- Invoice PDF with its print styles and CLP amounts (`$ 23.776`), with the
+  three PDF engines, over HTTP and HTTPS; the image's nginx is restarted when compose recreates the
   backend (otherwise it keeps the old address and answers `502`).
 - Backup and restore (database, private files, encryption key: an API key
   created before the backup still works; data created after it is gone).
-- HTTPS with `SITE_ADDRESS=localhost` (Caddy internal CA, HTTP/2, websocket,
-  no `http://` links).
+- A backup with the database stopped or unreachable halfway is discarded and
+  reported. Passwords with symbols: install, backup and restore.
+- Local HTTPS (Caddy internal CA, HTTP/2, secure session cookie, real-time
+  updates, no `http://` links).
 - Overrides: Traefik v3.6 routing with no host ports (HTTPS, websocket, real
   client IP in ERPNext's activity log), local directories (including backups;
   database in a volume on macOS, see the override).
@@ -360,7 +379,7 @@ strip them (`tr -d '\000-\037'`) before `jq`.
 Resource usage
 --------------
 
-Idle, after a few requests: the whole stack ~780 MiB (Gunicorn ~280 MiB,
+Idle, after a few requests: the whole stack ~1 GiB (Gunicorn ~460 MiB,
 MariaDB ~250 MiB, workers and scheduler ~50 MiB each, Socket.IO ~35 MiB,
 Redis ~25 MiB, Caddy and nginx ~20 MiB).
 

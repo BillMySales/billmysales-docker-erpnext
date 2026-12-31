@@ -22,7 +22,7 @@ x-logging: &logging
 # Every ERPNext container: same image, the `sites` volume (site config and
 # files; the assets come from the image) and the `logs` volume.
 x-erpnext: &erpnext
-  image: ${ERPNEXT_IMAGE:-frappe/erpnext}:${ERPNEXT_VERSION:-v16.36.0}
+  image: ${ERPNEXT_IMAGE:-frappe/erpnext}:${ERPNEXT_VERSION:-v16.64.2}
   restart: unless-stopped
   logging: *logging
   volumes:
@@ -35,7 +35,7 @@ x-after-setup: &after-setup
     setup:
       condition: service_completed_successfully
 
-# Containers that render pages to PDF (wkhtmltopdf loads the page's CSS and
+# Containers that render pages to PDF (the engine loads the page's CSS and
 # images through ERPNEXT_URL): resolve its host to the Docker host, where
 # Caddy (or Traefik) publishes the site. Works on localhost-style dev URLs and
 # on servers that can't reach their own public address (no hairpin NAT).
@@ -54,11 +54,14 @@ services:
     image: mariadb:${MARIADB_VERSION:-11.8}
     restart: unless-stopped
     logging: *logging
-    # Frappe needs utf8mb4 with this collation.
+    # Frappe needs utf8mb4 with this collation, and the snapshot isolation
+    # that MariaDB 11.8 turns on by default makes its concurrent background
+    # jobs fail with error 1020 (frappe_docker turns it off too).
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
       MARIADB_AUTO_UPGRADE: 1
@@ -77,7 +80,7 @@ services:
 
   # Cache (no persistence) and queue/Socket.IO (persisted: pending jobs).
   redis-cache:
-    image: redis:${REDIS_VERSION:-8.6}-alpine
+    image: redis:${REDIS_VERSION:-8.12}-alpine
     restart: unless-stopped
     logging: *logging
     command: ["redis-server", "--save", "", "--appendonly", "no",
@@ -93,7 +96,7 @@ services:
           memory: ${REDIS_CACHE_MEMORY_LIMIT:-256m}
 
   redis-queue:
-    image: redis:${REDIS_VERSION:-8.6}-alpine
+    image: redis:${REDIS_VERSION:-8.12}-alpine
     restart: unless-stopped
     logging: *logging
     command: ["redis-server", "--appendonly", "yes"]
@@ -122,7 +125,7 @@ services:
       redis-queue:
         condition: service_healthy
     environment:
-      ERPNEXT_VERSION: ${ERPNEXT_VERSION:-v16.36.0}
+      ERPNEXT_VERSION: ${ERPNEXT_VERSION:-v16.64.2}
       ERPNEXT_SITE: ${ERPNEXT_SITE:-site}
       ERPNEXT_URL: ${ERPNEXT_URL:?Set ERPNEXT_URL in .env (e.g. https://erp.example.com)}
       ERPNEXT_HOST: ${ERPNEXT_HOST:?Set ERPNEXT_HOST in .env (the host name of ERPNEXT_URL)}
@@ -165,6 +168,9 @@ services:
       GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
       GUNICORN_THREADS: ${GUNICORN_THREADS:-4}
       GUNICORN_TIMEOUT: ${ERPNEXT_TIMEOUT:-120}
+      # Only the stack's containers reach Gunicorn: trust nginx's
+      # X-Forwarded-Proto, so Frappe knows when the site is on HTTPS.
+      FORWARDED_ALLOW_IPS: "*"
     healthcheck:
       # Frappe picks the site from this header (or the Host).
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-H", "X-Frappe-Site-Name: ${ERPNEXT_SITE:-site}", "http://localhost:8000/api/method/ping"]
@@ -180,7 +186,11 @@ services:
   # Socket.IO server (real-time updates).
   websocket:
     <<: [*erpnext, *after-setup]
-    environment: *redis-env
+    environment:
+      <<: *redis-env
+      # Checks sessions with Gunicorn directly; must match webserver_host and
+      # webserver_port in the bench config (scripts/setup.sh).
+      BACKEND: backend:8000
     command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:9000/socket.io/?EIO=4&transport=polling"]
@@ -207,11 +217,14 @@ services:
         condition: service_healthy
         restart: true
     command: ["nginx-entrypoint.sh"]
+    # nginx's graceful shutdown (SIGTERM drops the requests in progress).
+    stop_signal: SIGQUIT
     environment:
       BACKEND: backend:8000
       SOCKETIO: websocket:9000
       FRAPPE_SITE_NAME_HEADER: ${ERPNEXT_SITE:-site}
-      # Only Caddy reaches nginx; it sends the real client IP.
+      # Only Caddy reaches nginx; it sends the real scheme and client IP.
+      TRUST_UPSTREAM_FORWARDED_PROTO: "on"
       UPSTREAM_REAL_IP_ADDRESS: 0.0.0.0/0
       UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
       UPSTREAM_REAL_IP_RECURSIVE: "off"
@@ -301,6 +314,13 @@ services:
     profiles: ["backup"]
     # root only to own /backups; bench itself runs as `frappe`.
     user: root
+    # A database that disappears without closing the connection is noticed in
+    # a minute or two (up to two hours with the system's defaults).
+    sysctls:
+      net.ipv4.tcp_keepalive_time: 15
+      net.ipv4.tcp_keepalive_intvl: 5
+      net.ipv4.tcp_keepalive_probes: 3
+      net.ipv4.tcp_retries2: 8
     environment:
       ERPNEXT_SITE: ${ERPNEXT_SITE:-site}
       DB_HOST: db
@@ -329,7 +349,7 @@ services:
   # Optional (profile "mailpit", development): catches all outgoing mail.
   # Set SMTP_HOST=mailpit and SMTP_PORT=1025; web UI on MAILPIT_PORT.
   mailpit:
-    image: axllent/mailpit:${MAILPIT_VERSION:-v1.31}
+    image: axllent/mailpit:${MAILPIT_VERSION:-v1.35}
     profiles: ["mailpit"]
     restart: unless-stopped
     logging: *logging
