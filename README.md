@@ -111,6 +111,12 @@ talk to Gunicorn directly.
   System Manager). It also makes amounts use each currency's number format
   (CLP: `$ 12.345`, no decimals) and starts the scheduled jobs from the
   current time. Later changes made in ERPNext are kept.
+- In a site in Spanish: the texts described in
+  [Spanish texts](#spanish-texts), on every run, and, only once, some records
+  of the new site: `Unidad` as the unit of measure of new items (`Nos` stays
+  available), the week from Monday, no ERPNext advertising at the end of
+  the emails and, in Chile, `IVA` as the name of the tax (ERPNext calls it
+  `VAT`, also on the invoices).
 - New image (`ERPNEXT_VERSION` changed): empties the Redis cache and runs
   `bench migrate` (Frappe's upgrade path, also between major versions, see
   [Upgrades](#upgrades)). An image older than the site is refused.
@@ -132,6 +138,22 @@ docker compose down -v                    # stop and DELETE all data
 
 Don't run `bench build`, `bench get-app` or `pip install` in the containers:
 the code and assets come from the image (see [Custom apps](#custom-apps)).
+
+Spanish texts
+-------------
+
+ERPNext's Spanish is incomplete (an invoice says "Billed To" and "Sub Total")
+and has wrong names (the general ledger is "Balance general", a branch
+"Especialidad"). `scripts/spanish.py` writes the texts of
+`config/erpnext/texts.es.json` as Translation records: `missing`, the ones
+ERPNext doesn't have, and `corrections`, only while ERPNext has the wrong text
+(`replaces`). It also makes the fixed English texts of ERPNext's print
+formats and letter heads translatable. A translation of your own (Translation
+list in ERPNext) is never changed, nor are your own print formats.
+
+Still in English: the auditing vouchers (print formats for internal use), the
+path shown above an order or invoice in the customers' portal, and some
+messages of the less used screens.
 
 Point of sale
 -------------
@@ -279,8 +301,8 @@ Notes:
   default, port 587), not SMTPS (port 465); for that, add an Email Account.
   Mail is sent by the scheduler's email queue, every 4 minutes.
 - ERPNext 16 creates its master data (item groups, units of measure) with
-  English names also in `es-CL` (v15 translated them): e.g. `Services`,
-  `Nos`.
+  English names also in `es-CL`: e.g. `Services`, `Nos`. Its screens show
+  them translated; the API and the print formats use the English name.
 - Amounts use each currency's number format
   (`use_number_format_from_currency`), set by `setup` with
   `frappe.client.set_value` (it saves System Settings, so the defaults are
@@ -327,7 +349,12 @@ What was checked for this stack:
 - Login (API), the desk (`/desk`) with all its CSS/JS and their fonts and
   images (`200`), Socket.IO with the user's session (another site's origin:
   `403`).
-- Company in Chile with CLP (`$`, no decimals), fiscal year 2026, `es-CL`,
+- In a browser: sales, accounting and stock screens, a new item, the general
+  ledger and the print view, in Spanish and without JavaScript errors.
+- What a customer sees: every print format of quotations, orders, delivery
+  notes and invoices, the invoice's email, and the portal (orders, invoices,
+  quotations) in Spanish with `IVA 19%`. A site in English keeps its texts.
+- Company in Chile with CLP (`$`, no decimals), the current fiscal year, `es-CL`,
   `America/Santiago`, scheduler enabled; users `Administrator` and the admin
   email.
 - Mail through SMTP to Mailpit with the configured sender (email queue).

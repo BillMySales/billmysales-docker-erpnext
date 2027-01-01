@@ -6,7 +6,8 @@
 #   (company, country, currency, fiscal year, first user), run once.
 # - New image (ERPNEXT_VERSION changed): `bench migrate` (also across major
 #   versions, Frappe's upgrade path). An image older than the site is refused.
-# - On every run: site URL (host_name) and SMTP from the environment.
+# - On every run: site URL (host_name) and SMTP from the environment, and the
+#   Spanish texts of the printed documents (spanish.py, only in Spanish).
 set -euo pipefail
 
 # shellcheck source-path=SCRIPTDIR source=common.sh
@@ -121,6 +122,9 @@ if [ "${setup_complete}" != 1 ]; then
     # so Frappe updates its defaults.
     bench --site "${ERPNEXT_SITE}" execute frappe.client.set_value --args \
         '["System Settings", "System Settings", "use_number_format_from_currency", 1]' > /dev/null
+    env/bin/python "$(dirname "$0")/spanish.py" "${ERPNEXT_SITE}" --new
+else
+    env/bin/python "$(dirname "$0")/spanish.py" "${ERPNEXT_SITE}"
 fi
 
 echo "==> Applying environment (URL, mail)"

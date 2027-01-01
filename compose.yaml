@@ -154,6 +154,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
       - ./scripts:/usr/local/share/stack/scripts:ro
+      - ./config/erpnext:/usr/local/share/stack/config:ro
     # Through the image's entrypoint, which links the image's assets into `sites`.
     command: ["bash", "/usr/local/share/stack/scripts/setup.sh"]
     deploy:

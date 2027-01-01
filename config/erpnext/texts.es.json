@@ -1,0 +1,275 @@
+{
+    "missing": {
+        "A/C Payee": "Abónese en cuenta",
+        "Accounts Payable Ageing": "Antigüedad de cuentas por pagar",
+        "Accounts Receivable Ageing": "Antigüedad de cuentas por cobrar",
+        "Active Subcontracted Items": "Productos subcontratados activos",
+        "Against Bill": "Contra factura",
+        "As on {0}": "Al {0}",
+        "As per our books of account, the balance in your account as on {0} is {1} {2} ({3}).": "Según nuestra contabilidad, el saldo de su cuenta al {0} es {1} {2} ({3}).",
+        "Authorised Signatory": "Firma autorizada",
+        "Average Order Values": "Valor promedio de las órdenes",
+        "Average Sales Order Value": "Valor promedio de las órdenes de venta",
+        "Balance Confirmation": "Confirmación de saldo",
+        "Balance due from you as on {0}": "Saldo por cobrar a usted al {0}",
+        "Balance payable to you as on {0}": "Saldo por pagar a usted al {0}",
+        "Bank Book": "Libro de banco",
+        "Bill": "Factura",
+        "Bill Amount": "Monto de la factura",
+        "Bill From": "Emisor",
+        "Bill To": "Facturar a",
+        "Bill-wise Pending": "Pendiente por factura",
+        "Billed To": "Facturado a",
+        "By": "Por",
+        "Cash Book": "Libro de caja",
+        "Company": "Empresa",
+        "Company TRN": "Identificación tributaria de la empresa",
+        "Computer-generated document · Printed on {0}": "Documento generado por computador · Impreso el {0}",
+        "Contra": "Traspaso",
+        "Conversations": "Conversaciones",
+        "Customer Name in Arabic": "Nombre del cliente en árabe",
+        "Customer's PO No": "N° de orden de compra del cliente",
+        "Day Book": "Libro diario",
+        "Dear Sir/Madam,": "Estimado/a:",
+        "Deliver By": "Entregar antes del",
+        "Delivery Trends": "Evolución de las entregas",
+        "Depot": "Depósito",
+        "Due On": "Vence el",
+        "Email Activity": "Actividad de correo",
+        "How far along your open projects are.": "El avance de sus proyectos abiertos.",
+        "How long your customers' unpaid invoices have been due.": "Cuánto llevan vencidas las facturas impagas de sus clientes.",
+        "How long your open work orders have been waiting.": "Cuánto llevan en espera sus órdenes de trabajo abiertas.",
+        "How long your unpaid supplier bills have been due.": "Cuánto llevan vencidas las facturas de proveedores por pagar.",
+        "How long your workstations were down last month.": "Cuánto tiempo estuvieron detenidos sus puestos de trabajo el mes pasado.",
+        "How many inspections you run each month.": "Cuántas inspecciones hace cada mes.",
+        "How many of your inspections pass or fail.": "Cuántas de sus inspecciones se aprueban o rechazan.",
+        "How many opportunities each territory brings in.": "Cuántas oportunidades genera cada territorio.",
+        "How much money sits in your bank accounts, month by month.": "Cuánto dinero hay en sus cuentas bancarias, mes a mes.",
+        "How much you order from suppliers each month.": "Cuánto pide a sus proveedores cada mes.",
+        "How much you produce each month.": "Cuánto produce cada mes.",
+        "How much your customers order each month.": "Cuánto le piden sus clientes cada mes.",
+        "In Words:": "En palabras:",
+        "Incoming Bills (Purchase Invoice)": "Facturas entrantes (factura de compra)",
+        "Invoice No.": "N° de factura",
+        "Invoice Total": "Total de la factura",
+        "Item Shortage Summary": "Resumen de productos con bajo stock",
+        "Item-wise Annual Sales": "Ventas anuales por producto",
+        "Items you're about to run short of.": "Productos que están por agotarse.",
+        "Journal": "Asiento",
+        "Knowledge": "Conocimiento",
+        "Location-wise Asset Value": "Valor de los activos por ubicación",
+        "Manufactured Items Value": "Valor de los productos fabricados",
+        "Material Request Analysis": "Análisis de solicitudes de materiales",
+        "New Customer": "Nuevo cliente",
+        "New Item": "Nuevo producto",
+        "New Journal Entry": "Nuevo asiento contable",
+        "New Opportunity (Last 1 Month)": "Nuevas oportunidades (último mes)",
+        "New Payment Entry": "Nueva entrada de pago",
+        "New leads coming in each week.": "Nuevas iniciativas de cada semana.",
+        "New opportunities coming in each week.": "Nuevas oportunidades de cada semana.",
+        "Nil": "Cero",
+        "No invoices in this period": "Sin facturas en este período",
+        "No pending balance to confirm": "Sin saldo pendiente por confirmar",
+        "No pending bills": "Sin facturas pendientes",
+        "No pending orders": "Sin órdenes pendientes",
+        "No purchase invoices in this period": "Sin facturas de compra en este período",
+        "No stock in hand": "Sin existencias",
+        "No transactions in this period": "Sin movimientos en este período",
+        "No vouchers in this period": "Sin comprobantes en este período",
+        "Not Due": "No vencido",
+        "Oldest Items": "Productos más antiguos",
+        "Operations completed on your work orders each quarter.": "Operaciones terminadas de sus órdenes de trabajo cada trimestre.",
+        "Opportunities via Campaigns": "Oportunidades por campaña",
+        "Opportunity Trends": "Evolución de las oportunidades",
+        "Original Invoice": "Factura original",
+        "Our books show {0} ________________ Dr / Cr.": "Nuestra contabilidad muestra {0} ________________ Debe / Haber.",
+        "PROFORMA INVOICE": "FACTURA PROFORMA",
+        "Payment Advice": "Aviso de pago",
+        "Pending Value": "Valor pendiente",
+        "Pending bills as on {0}": "Facturas pendientes al {0}",
+        "Pick one party or one account in the report filters to print a ledger statement with running balance.": "Elija un tercero o una cuenta en los filtros del informe para imprimir el estado de cuenta con su saldo.",
+        "Please click on the following link and follow the instructions on the page. {0}": "Haga clic en el siguiente enlace y siga las instrucciones de la página. {0}",
+        "Please confirm this balance by {0}. If it does not agree with your books, please send us your statement of account for the period so that we can reconcile the difference.": "Confirme este saldo antes del {0}. Si no coincide con su contabilidad, envíenos su estado de cuenta del período para conciliar la diferencia.",
+        "Prepared By": "Preparado por",
+        "Purchase Orders Count": "Cantidad de órdenes de compra",
+        "Purchase Orders Outstanding": "Órdenes de compra pendientes",
+        "Rack": "Estante",
+        "Receipt No": "N° de boleta",
+        "Received Payment as Above": "Pago recibido conforme",
+        "Reference / Cheque Date": "Fecha de la referencia / cheque",
+        "Reference / Cheque No.": "N° de referencia / cheque",
+        "Region": "Región",
+        "Replies to this email do not reach {0}. To reply, open the document.": "Las respuestas a este correo no le llegan a {0}. Para responder, abra el documento.",
+        "Return Invoice": "Factura de devolución",
+        "Reverse Charge Applicable": "Aplica inversión del sujeto pasivo",
+        "SR.No": "N°",
+        "Sales Orders Count": "Cantidad de órdenes de venta",
+        "Sales Orders Outstanding": "Órdenes de venta pendientes",
+        "Sales orders still waiting to be delivered or billed.": "Órdenes de venta que faltan por entregar o facturar.",
+        "Signature, name and stamp": "Firma, nombre y timbre",
+        "Statement of Account": "Estado de cuenta",
+        "Stock Ledger Entries of Cancelled Vouchers": "Movimientos de inventario de comprobantes anulados",
+        "Stock Valuation Comparison": "Comparación de la valoración de existencias",
+        "Sub Total": "Subtotal",
+        "Subcontracting Inward Order Count": "Cantidad de órdenes de subcontratación entrantes",
+        "Subcontracting Outward Order Count": "Cantidad de órdenes de subcontratación salientes",
+        "Subject: Confirmation of balance as on {0}": "Asunto: Confirmación de saldo al {0}",
+        "Supplier Invoice No.": "N° de factura del proveedor",
+        "Support issues opened each month.": "Incidencias de soporte abiertas cada mes.",
+        "Taxable Value": "Monto afecto",
+        "Territory Wise Opportunity Count": "Oportunidades por territorio",
+        "Thank you, please visit again.": "Gracias por su compra.",
+        "The list of pending bills is given below.": "A continuación está la lista de facturas pendientes.",
+        "The opportunities you win each month.": "Las oportunidades que gana cada mes.",
+        "The projects you finish each month.": "Los proyectos que termina cada mes.",
+        "The stock that has sat longest in your warehouses.": "Las existencias que llevan más tiempo en sus almacenes.",
+        "The value of opportunities you win in each territory.": "El valor de las oportunidades ganadas en cada territorio.",
+        "This amount is in full / part settlement of the listed bills": "Este monto paga total o parcialmente las facturas de la lista",
+        "This amount is payable by us to you.": "Este monto se lo debemos a usted.",
+        "This amount is receivable by us from you.": "Este monto nos lo debe usted.",
+        "Tools": "Herramientas",
+        "Top Suppliers": "Principales proveedores",
+        "Total Excl. Tax": "Total sin impuestos",
+        "Total System Users": "Total de usuarios del sistema",
+        "Total Website Users": "Total de usuarios del sitio web",
+        "Voucher Date": "Fecha del comprobante",
+        "Voucher No.": "N° de comprobante",
+        "Warehouse Stock Summary": "Resumen de existencias por bodega",
+        "We confirm the above balance.": "Confirmamos el saldo anterior.",
+        "Webpage Views": "Visitas a páginas web",
+        "What you bill your customers each month.": "Lo que factura a sus clientes cada mes.",
+        "What you deliver to your customers each month.": "Lo que entrega a sus clientes cada mes.",
+        "What you receive from suppliers each month.": "Lo que recibe de sus proveedores cada mes.",
+        "What you send out for subcontracting each month.": "Lo que envía a subcontratación cada mes.",
+        "What your assets are worth, by category.": "El valor de sus activos, por categoría.",
+        "What your assets are worth, by location.": "El valor de sus activos, por ubicación.",
+        "What your assets are worth, year by year.": "El valor de sus activos, año a año.",
+        "What your stock is worth in each warehouse.": "El valor de sus existencias en cada almacén.",
+        "What your stock is worth, by item group.": "El valor de sus existencias, por grupo de productos.",
+        "What your suppliers bill you each month.": "Lo que le facturan sus proveedores cada mes.",
+        "What your work orders planned against what they produced.": "Lo planificado en sus órdenes de trabajo frente a lo producido.",
+        "Where your leads come from.": "El origen de sus iniciativas.",
+        "Where your purchase orders stand: to receive, to bill, or done.": "El estado de sus órdenes de compra: por recibir, por facturar o terminadas.",
+        "Which campaigns bring in your opportunities.": "Las campañas que generan sus oportunidades.",
+        "Your best-selling items over the year.": "Sus productos más vendidos del año.",
+        "Your budgets against what you actually spent.": "Sus presupuestos frente a lo gastado.",
+        "Your confirmation": "Su confirmación",
+        "Your customers, ranked by what you deliver to them.": "Sus clientes, ordenados por lo que les entrega.",
+        "Your income and expenses over the year, and what's left as profit.": "Sus ingresos y gastos del año, y la ganancia que queda.",
+        "Your job cards each month, by status.": "Sus tarjetas de trabajo de cada mes, por estado.",
+        "Your material requests by status, from pending to ordered.": "Sus solicitudes de materiales por estado, de pendientes a pedidas.",
+        "Your suppliers, ranked by what they deliver to you.": "Sus proveedores, ordenados por lo que le entregan.",
+        "Your work orders by status, from planned to completed.": "Sus órdenes de trabajo por estado, de planificadas a terminadas.",
+        "days": "días",
+        "{0} and above": "{0} y más",
+        "{0} bill": "{0} factura",
+        "{0} bills": "{0} facturas",
+        "{0} invoice": "{0} factura",
+        "{0} item": "{0} producto",
+        "{0} order": "{0} orden",
+        "{0} voucher": "{0} comprobante",
+        "{0} vouchers": "{0} comprobantes"
+    },
+    "corrections": {
+        "Blanket Order": {
+            "replaces": "Orden de la Manta",
+            "text": "Orden abierta"
+        },
+        "Branch": {
+            "replaces": "Especialidad",
+            "text": "Sucursal"
+        },
+        "Customer Acquisition and Loyalty": {
+            "replaces": "Compras y Lealtad de Clientes",
+            "text": "Captación y fidelidad de clientes"
+        },
+        "Customer-wise Item Price": {
+            "replaces": "Precio del artículo sabio para el cliente",
+            "text": "Precio de los productos por cliente"
+        },
+        "General Ledger": {
+            "replaces": "Balance general",
+            "text": "Libro mayor"
+        },
+        "Incorrect Stock Value Report": {
+            "replaces": "Informe incorrecto sobre el valor de las existencias",
+            "text": "Informe de valores de existencias incorrectos"
+        },
+        "Issue Priority": {
+            "replaces": "Prioridad de emisión",
+            "text": "Prioridad de la incidencia"
+        },
+        "Item Price Stock": {
+            "replaces": "Artículo Stock de Precios",
+            "text": "Precios y existencias por producto"
+        },
+        "Landed Cost Report": {
+            "replaces": "Informe de coste de aterrizaje",
+            "text": "Informe de costos de destino"
+        },
+        "Lead Source": {
+            "replaces": "Fuente de de la Iniciativa",
+            "text": "Fuente de la iniciativa"
+        },
+        "Open Work Orders": {
+            "replaces": "Abrir Órdenes de Trabajo",
+            "text": "Órdenes de trabajo abiertas"
+        },
+        "Opportunity Lost Reason": {
+            "replaces": "Oportunidad Razón perdida",
+            "text": "Motivo de pérdida de la oportunidad"
+        },
+        "Party Name": {
+            "replaces": "Nombre de Parte",
+            "text": "Nombre"
+        },
+        "Plaid Settings": {
+            "replaces": "Configuración de cuadros",
+            "text": "Configuración de Plaid"
+        },
+        "Process Statement Of Accounts": {
+            "replaces": "Estado de cuentas de proceso",
+            "text": "Envío de estados de cuenta"
+        },
+        "Purchase Orders to Bill": {
+            "replaces": "Órdenes de compra a Bill",
+            "text": "Órdenes de compra por facturar"
+        },
+        "Serial No Ledger": {
+            "replaces": "Número de serie del libro mayor",
+            "text": "Libro de números de serie"
+        },
+        "Serial No Service Contract Expiry": {
+            "replaces": "Número de serie de expiracion del contrato de servicios",
+            "text": "Vencimiento del contrato de servicio por número de serie"
+        },
+        "Serial No Warranty Expiry": {
+            "replaces": "Garantía de caducidad del numero de serie",
+            "text": "Vencimiento de la garantía por número de serie"
+        },
+        "Share Ledger": {
+            "replaces": "Compartir Libro mayor",
+            "text": "Libro de acciones"
+        },
+        "Stock Qty vs Serial No Count": {
+            "replaces": "Cantidad de stock vs serie sin recuento",
+            "text": "Cantidad de existencias y de números de serie"
+        },
+        "Stock and Account Value Comparison": {
+            "replaces": "Comparación de acciones y valor de cuenta",
+            "text": "Comparación del valor de existencias y contable"
+        },
+        "Support Hour Distribution": {
+            "replaces": "Soporte de distribución de horas",
+            "text": "Distribución de las horas de soporte"
+        },
+        "Support Settings": {
+            "replaces": "Configuración de respaldo",
+            "text": "Configuración de soporte"
+        },
+        "Work Order Consumed Materials": {
+            "replaces": "Orden de trabajo Materiales consumidos",
+            "text": "Materiales consumidos por orden de trabajo"
+        }
+    }
+}
